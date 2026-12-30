@@ -31,7 +31,7 @@ permissions:
 jobs:
   checkin:
     name: 执行签到与小小熊成长中心
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     env:
