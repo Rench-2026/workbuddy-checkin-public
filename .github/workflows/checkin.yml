@@ -10,12 +10,9 @@ name: WorkBuddy 每日自动签到与成长中心
 #  致谢：基于 tslshuli/workbuddy-checkin-public 与 88lin/workbuddy-auto-signin（MIT）
 # ─────────────────────────────────────────────────────────────
 
+# 触发方式：不使用固定时间点 cron；由本机 WorkBuddy 插件的 SessionStart 钩子
+# 在「每次打开软件后」通过 gh workflow run checkin.yml 触发一次（也支持手动运行）。
 on:
-  schedule:
-    # GitHub Actions 使用 UTC 时间：
-    # 北京时间 00:15 / 08:15 / 12:15 / 16:15 / 20:15 各跑一次（每约 4 小时轮询）
-    # 既覆盖每日签到，又能把小小熊出去旅行 1~4 小时的礼物及时领完并补派下一趟
-    - cron: '15 0,4,8,12,16 * * *'
   workflow_dispatch:
     inputs:
       check_only:
